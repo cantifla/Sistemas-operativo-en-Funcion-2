@@ -1,0 +1,57 @@
+============================================================
+PRÁCTICA 1: GESTIÓN DE SOFTWARE Y REPOSITORIOS
+============================================================
+# 1. Actualizar sistema y listar repositorios activos
+sudo apt update && sudo apt upgrade -y
+grep -E -v '^#|^$' /etc/apt/sources.list /etc/apt/sources.list.d/*.list
+
+# 2. Buscar herramienta en el caché
+apt-cache search bashtop
+
+# 3. Instalar la herramienta
+sudo apt install bashtop -y
+
+# 4. Desinstalación completa (incluye configuración y dependencias)
+sudo apt purge bashtop -y
+sudo apt autoremove -y
+
+============================================================
+PRÁCTICA 2: AUTOMATIZACIÓN (CRON Y AT)
+============================================================
+# 1. Configurar Cron (Añadir líneas al final del archivo)
+# Ejecutar: crontab -e
+0 23 * * * sudo apt update && sudo apt upgrade -y
+0 3 * * 0 sudo /sbin/reboot
+
+# 2. Tarea programada con 'at' (Borrar /tmp en 1 minuto)
+ls /tmp
+echo "rm -rf /tmp/*" | at now + 1 minute
+# Esperar 60 segundos y verificar:
+ls /tmp
+
+============================================================
+PRÁCTICA 3: GESTIÓN DE ALMACENAMIENTO (DISCO 20GB)
+============================================================
+# 1. Desbloquear y formatear el disco como EXT4
+sudo blockdev --setrw /dev/sdb
+sudo mkfs.ext4 -F /dev/sdb
+
+# 2. Montar en el Escritorio y crear archivo
+mkdir -p ~/Desktop/DiscoAdrian
+sudo mount /dev/sdb ~/Desktop/DiscoAdrian
+touch ~/Desktop/DiscoAdrian/AdrianAlcantara.txt
+
+# 3. Desmontar y volver a montar en /mnt para comprobación
+sudo umount /dev/sdb
+sudo mount /dev/sdb /mnt
+ls /mnt
+
+============================================================
+COMANDOS DE REFERENCIA (EXAMEN TEÓRICO)
+============================================================
+# Ver información del CPU: lscpu
+# Ver ruta actual: pwd
+# Cambiar permisos a rwxr-x--x: chmod 751 hola.sh
+# Finalizar proceso por PID: kill -9 887
+# Ruta de configuraciones global: /etc
+# Borrado seguro (Zero Fill): dd if=/dev/zero of=/dev/sdb1
